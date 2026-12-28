@@ -1,0 +1,29 @@
+base (double): R=0.996277854409 omega/gamma=1.000500513206 gap=707.949867 gamma=405812.803748 omega=406015.918415 sigma=404707.127983
+   exact      : R=0.996277854409 omega/gamma=1.000500513206 gap=707.949866 gamma=405812.803748 omega=406015.918415 sigma=404707.127983
+-- one rate at a time (48 cases each) --
+  +-1 unit        : 48/48 keep all conditions and R<1 | fail pair-dominance: 0, fail omega>=gamma: 0, fail R<1 only: 0 | min omega/gamma-1=+4.972e-04 max R=0.996287 min gap=484.508
+  +-0.01% of rate: 41/48 keep all conditions and R<1 | fail pair-dominance: 7, fail omega>=gamma: 0, fail R<1 only: 0 | min omega/gamma-1=-1.000e+00 max R=inf min gap=-1.000
+  +-0.03% of rate: 39/48 keep all conditions and R<1 | fail pair-dominance: 9, fail omega>=gamma: 0, fail R<1 only: 0 | min omega/gamma-1=-1.000e+00 max R=inf min gap=-1.000
+  +-0.1% of rate: 37/48 keep all conditions and R<1 | fail pair-dominance: 11, fail omega>=gamma: 0, fail R<1 only: 0 | min omega/gamma-1=-1.000e+00 max R=inf min gap=-1.000
+  +-0.3% of rate: 31/48 keep all conditions and R<1 | fail pair-dominance: 15, fail omega>=gamma: 2, fail R<1 only: 0 | min omega/gamma-1=-1.000e+00 max R=inf min gap=-1.000
+  +-1% of rate: 16/48 keep all conditions and R<1 | fail pair-dominance: 23, fail omega>=gamma: 7, fail R<1 only: 2 | min omega/gamma-1=-1.000e+00 max R=inf min gap=-1.000
+-- all 24 rates at once, random independent signs (2000 draws each) --
+  +-1 unit        : 2000/2000 keep all conditions and R<1 | fail pair-dominance: 0, fail omega>=gamma: 0, fail R<1 only: 0 | min omega/gamma-1=+4.933e-04 max R=0.996298 min gap=132.057
+  +-0.001%         : 1966/2000 keep all conditions and R<1 | fail pair-dominance: 34, fail omega>=gamma: 0, fail R<1 only: 0 | min omega/gamma-1=-1.000e+00 max R=inf min gap=-1.000
+  +-0.003%         : 1489/2000 keep all conditions and R<1 | fail pair-dominance: 511, fail omega>=gamma: 0, fail R<1 only: 0 | min omega/gamma-1=-1.000e+00 max R=inf min gap=-1.000
+  +-0.01%         : 1134/2000 keep all conditions and R<1 | fail pair-dominance: 866, fail omega>=gamma: 0, fail R<1 only: 0 | min omega/gamma-1=-1.000e+00 max R=inf min gap=-1.000
+  +-0.03%         : 1113/2000 keep all conditions and R<1 | fail pair-dominance: 887, fail omega>=gamma: 0, fail R<1 only: 0 | min omega/gamma-1=-1.000e+00 max R=inf min gap=-1.000
+  +-0.1%         : 803/2000 keep all conditions and R<1 | fail pair-dominance: 995, fail omega>=gamma: 202, fail R<1 only: 0 | min omega/gamma-1=-1.000e+00 max R=inf min gap=-1.000
+-- all rates times the same constant (pure change of time unit) --
+  x 1e-6, x 7, x 1e3: 3/3 keep all conditions and R<1 | fail pair-dominance: 0, fail omega>=gamma: 0, fail R<1 only: 0 | min omega/gamma-1=+5.005e-04 max R=0.996278 min gap=0.001
+-- first-order worst case: smallest relative change of every rate (adversarial signs) that breaks a condition --
+  R            margin 0.00372215; sum|d/dln k| = 2.59674 -> breaks at about 0.1433% ; most sensitive rate: 4->8 (alone: 0.5170%)
+  omega/gamma  margin 0.000500513; sum|d/dln k| = 1.328 -> breaks at about 0.0377% ; most sensitive rate: 2->5 (alone: 0.2012%)
+  gap          margin 707.95; sum|d/dln k| = 2.22989e+08 -> breaks at about 0.0003% ; most sensitive rate: 4->3 (alone: 0.0014%)
+  adversarial sign pattern for omega/gamma: witness survives up to 0.03768% on every rate (bisection)
+-- rounding every rate to s significant digits --
+  6 digits: ok=True R=0.996278 omega/gamma=1.000501 gap=707.95
+  5 digits: ok=True R=0.996291 omega/gamma=1.000503 gap=822.89
+  4 digits: ok=True R=0.996357 omega/gamma=1.000495 gap=984.87
+  3 digits: ok=True R=0.996674 omega/gamma=1.000601 gap=1031.85
+  2 digits: ok=False R=185.192693 omega/gamma=0.073702 gap=3451.20

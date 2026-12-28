@@ -1,0 +1,10 @@
+squarefree (gcd(f,f')=1): True
+real roots of f (Sturm, all of R): 2
+real roots of f in (-405813, 0]: 0
+real roots of f in (-406520, 0]: 0  in (-406521, 0]: 1
+complex count [-B,1]x[-B,B]: 10
+complex count [-405813,1]x[-B,B]: 2
+complex count [-406520,1]x[-B,B]: 2
+complex count [-406521,1]x[-B,B]: 3
+complex count in 2e-15 box round (-gamma, omega): 1
+omega_lo - gamma_hi = 203.11466734788524

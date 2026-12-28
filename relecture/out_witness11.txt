@@ -1,0 +1,41 @@
+== 1. input / support ==
+states n = 11 (<= 11), two-way links = 12, independent cycles = 2
+two-way support: OK; irreducible (reachability from each of the n states): OK
+rate range: 8827 .. 1000000
+== 2. stationary law (pi Q = 0, exact) ==
+pi > 0, sum = 1, pi Q = 0 exactly; cofactor formula agrees: OK
+pi ~ ['0.00283925', '0.0422365', '0.404197', '0.404232', '0.00318996', '0.00283926', '0.00319004', '0.0422381', '0.0318655', '0.0318654', '0.0313069']
+is the column convention also stationary (Q pi^T = 0)? False (expected False; spectrum is the same either way)
+== 3. dissipation sigma (statement formula, natural log, ordered pairs) ==
+ordered pairs summed: 24
+sigma in [ 404707.1279830193078794614085900213122346 , 404707.1279830193078794614085900213122346 ]  width 1.53e-73
+mpmath (90 digits, not rigorous) sigma = 404707.1279830193078794614085900213122346
+== 4. spectrum ==
+char. polynomial exact (Cayley-Hamilton verified); 0 is a simple root; deg of rest = 10
+mpmath eigenvalues of Q (guess, 90 digits), residual |f(z)|/|f'(z)| :
+    -405812.8037479661391157 -406015.9184153140243734    7.24e-84
+    -405812.8037479661391157 406015.9184153140243734    1.34e-83
+    -406520.7536141137111602 -2.189588994328070569752e-83    5.33e-81
+    -407134.1246619104718683 2.180314861335406275875e-83    2.12e-81
+    -880853.1775052578882089 648672.1238560404476151    2.09e-82
+    -880853.1775052578882089 -648672.1238560404476151    1.66e-83
+    -1384212.516767598360125 -562590.0173095795102676    4.39e-82
+    -1384212.516767598360125 562590.0173095795102676    8.88e-83
+    -1727248.562841165521036 221863.8699045620782406    1.06e-81
+    -1727248.562841165521036 -221863.8699045620782406    3.62e-82
+exact count in [-2100631,1]x[-2100631,2100631] = 10 = degree: every non-zero eigenvalue is inside
+exact count in the 2e-40 box around the top root = 1 (simple, non-real, gamma > 0):
+   gamma in 405812.803747966139115667079140983531448305 + [0, 2e-40]
+   omega in 406015.918415314024373385739875112437685048 + [0, 2e-40]
+exact count of roots with Re > -gamma - 353.974933074 : 2  -> the pair is alone there; every other non-zero eigenvalue has a strictly smaller real part
+certified spectral gap to the next eigenvalue(s): Re(next) = -gamma - 707.94986614757204451 (+-1e-29); 1 eigenvalue(s) sit there
+relative gap (gap/gamma) = 0.00174452
+== 5. omega >= gamma and R ==
+omega - gamma >= 203.11466734788525772   omega/gamma in [ 1.0005005132057736442 , 1.0005005132057736442 ]
+R = sigma*gamma/omega^2 in [ 0.99627785440937466055532310657993552 , 0.99627785440937466055532310657993552 ]
+1 - R >= 0.00372214559063
+-- other readings (information) --
+   if sigma were (wrongly) halved: R/2 = 0.49813893
+   R with log base 2 : 1.4373251   log base 10 : 0.43267797
+   R using |lambda|^2 instead of omega^2 : 0.49838819
+RESULT: all conditions of the statement hold and R < 1 (exact rational arithmetic, no Arb)
